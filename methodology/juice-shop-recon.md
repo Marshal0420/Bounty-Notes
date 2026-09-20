@@ -8,7 +8,9 @@
 
 The ffuf run (4,614 requests, ramped up to ~15k req/s near the end) **OOM-killed the `juice-shop` container** (exit code 137) in the few seconds between ffuf finishing and nmap starting. The first nmap pass hit a dead container and reported the port closed. The container was restarted and nmap was re-run cleanly against the live app. katana and ffuf results below are unaffected — they completed against the live app before the crash.
 
-**Takeaway for methodology:** this container has no memory limit headroom for high-concurrency ffuf runs. Throttle `-t`/`-rate` on future ffuf passes against Docker-based local targets, or accept the container may need a restart mid-recon.
+**Takeaway for methodology:** this container has no memory limit headroom for high-concurrency ffuf runs. Throttle to `-t 10` on future ffuf passes against Docker-based local targets, or accept the container may need a restart mid-recon.
+
+ffuf concurrency capped at -t 10 going forward to avoid repeating the OOM kill.
 
 ## nmap result
 
